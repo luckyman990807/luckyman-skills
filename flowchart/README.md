@@ -1,16 +1,16 @@
-# Luckyman Skills
+# Flowchart Skill
 
-Reusable Codex skills. Each skill lives under `skills/<skill-name>` and can be installed into `~/.codex/skills`.
+Reusable Codex flowchart skill package. The installable skill lives under `skills/flowchart` and can be installed into `~/.codex/skills`.
 
 ## Quick Start
 
 ```bash
 git clone <repo-url> luckyman-skills
-cd luckyman-skills
+cd luckyman-skills/flowchart
 ./scripts/install.sh
 ```
 
-The installer copies all skills into `${CODEX_HOME:-$HOME/.codex}/skills`.
+The installer copies the packaged skill into `${CODEX_HOME:-$HOME/.codex}/skills`.
 
 For the `flowchart` skill, it also checks `python3` and installs Mermaid CLI locally under:
 
@@ -31,15 +31,15 @@ CODEX_HOME=/custom/codex/home ./scripts/install.sh
 
 After installing, restart Codex or start a new session so it reloads available skills.
 
-## Add More Skills
+## Package Layout
 
-Add each skill as a self-contained directory:
+This directory is one top-level package in the `luckyman-skills` repository. Future skill packages can live beside it:
 
 ```text
-skills/
-└── skill-name/
-    ├── SKILL.md
-    ├── agents/openai.yaml
-    ├── references/
-    └── scripts/
+luckyman-skills/
+├── flowchart/
+│   ├── README.md
+│   ├── scripts/install.sh
+│   └── skills/flowchart/
+└── another-skill/
 ```

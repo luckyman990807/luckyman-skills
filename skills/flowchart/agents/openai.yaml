@@ -1,0 +1,4 @@
+interface:
+  display_name: "Flowchart"
+  short_description: "Draw polished general flowcharts"
+  default_prompt: "Use $flowchart to create a polished general flowchart SVG."

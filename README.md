@@ -1,12 +1,12 @@
-# Codex Skills
+# Luckyman Skills
 
 Reusable Codex skills. Each skill lives under `skills/<skill-name>` and can be installed into `~/.codex/skills`.
 
 ## Quick Start
 
 ```bash
-git clone <repo-url> codex-skills
-cd codex-skills
+git clone <repo-url> luckyman-skills
+cd luckyman-skills
 ./scripts/install.sh
 ```
 
@@ -43,4 +43,3 @@ skills/
     ├── references/
     └── scripts/
 ```
-

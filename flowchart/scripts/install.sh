@@ -7,6 +7,7 @@ SKILLS_SRC="$REPO_ROOT/skills"
 SKILLS_DEST="$CODEX_HOME/skills"
 TOOLS_DIR="$CODEX_HOME/tools"
 BIN_DIR="$CODEX_HOME/bin"
+DEFAULT_PUPPETEER_DOWNLOAD_BASE_URL="https://npmmirror.com/mirrors/chrome-for-testing"
 
 INSTALL_DEPS=1
 VERIFY=1
@@ -119,6 +120,8 @@ install_flowchart_deps() {
     require_command npm
     echo "Installing Mermaid CLI locally under $TOOLS_DIR/mermaid-cli"
     mkdir -p "$TOOLS_DIR/mermaid-cli"
+    export PUPPETEER_DOWNLOAD_BASE_URL="${PUPPETEER_DOWNLOAD_BASE_URL:-$DEFAULT_PUPPETEER_DOWNLOAD_BASE_URL}"
+    echo "Using PUPPETEER_DOWNLOAD_BASE_URL=$PUPPETEER_DOWNLOAD_BASE_URL"
     npm install --prefix "$TOOLS_DIR/mermaid-cli" @mermaid-js/mermaid-cli
     mmdc_path="$TOOLS_DIR/mermaid-cli/node_modules/.bin/mmdc"
   fi
@@ -179,4 +182,3 @@ if [[ "$INSTALL_DEPS" -eq 1 ]]; then
 fi
 
 echo "Done. Restart Codex or start a new session to load installed skills."
-

@@ -20,6 +20,14 @@ ${CODEX_HOME:-$HOME/.codex}/tools/mermaid-cli
 
 The copied `flowchart` renderer can find that local Mermaid CLI automatically, so users do not need a global `mmdc` install.
 
+When installing Mermaid CLI, the installer sets:
+
+```bash
+PUPPETEER_DOWNLOAD_BASE_URL=https://npmmirror.com/mirrors/chrome-for-testing
+```
+
+This speeds up the Chrome for Testing download and avoids common timeout failures. If this variable is already set in the user's environment, the installer keeps the existing value.
+
 ## Options
 
 ```bash
